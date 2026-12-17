@@ -85,4 +85,13 @@ app_restart(){
     VALIDATE $? "$app_name restarting"
 }
 
+java_setup(){
+    dnf install maven -y &>>$LOGS_FILE
+    VALIDATE $? "Installing Maven"
+
+    mvn clean package  &>>$LOGS_FILE
+    mv target/shipping-1.0.jar shipping.jar 
+    VALIDATE $? "Installing dependencies"
+}
+
 # In your script, $SECONDS is a special Bash variable. Bash automatically tracks how many seconds have elapsed since the current shell started.the timer counts from when the Bash shell started.
