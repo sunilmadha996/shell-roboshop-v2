@@ -19,6 +19,4 @@ VALIDATE $? "Allowing remote connections to MongoDB"
 systemctl restart mongod
 VALIDATE $? "Restarting MongoDB"
 
-sleep 30
-
 print_total_time
