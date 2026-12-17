@@ -94,4 +94,11 @@ java_setup(){
     VALIDATE $? "Installing dependencies"
 }
 
+python_setup(){
+    dnf install python3 gcc python3-devel -y &>>$LOGS_FILE
+    VALIDATE $? "Installing python"
+    
+    pip3 install -r requirements.txt  &>>$LOGS_FILE
+    VALIDATE $? "Installing dependencies"
+}
 # In your script, $SECONDS is a special Bash variable. Bash automatically tracks how many seconds have elapsed since the current shell started.the timer counts from when the Bash shell started.
